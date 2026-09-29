@@ -13,16 +13,13 @@ namespace WindowsFormsApp
 {
     public partial class Form2 : Form
     {
-        // Свойство, через которое Form1 заберёт введённые данные после закрытия окна
         public Car ResultCar { get; private set; }
 
-        // Конструктор для ДОБАВЛЕНИЯ нового автомобиля (поля пустые)
         public Form2()
         {
             InitializeComponent();
         }
 
-        // Конструктор для РЕДАКТИРОВАНИЯ существующего автомобиля (поля заполнены)
         public Form2(Car existingCar) : this()
         {
             txtBrand.Text = existingCar.Brand;

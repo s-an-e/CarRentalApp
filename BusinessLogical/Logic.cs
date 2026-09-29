@@ -18,14 +18,12 @@ namespace BusinessLogical
             cars = new List<Car>();
         }
 
-        // ---------- CREATE ----------
         public void AddCar(Car car)
         {
             car.Id = cars.Count == 0 ? 1 : cars.Max(c => c.Id) + 1;
             cars.Add(car);
         }
 
-        // ---------- READ ----------
         public List<Car> GetAllCars()
         {
             return cars;
@@ -36,7 +34,6 @@ namespace BusinessLogical
             return cars.FirstOrDefault(c => c.Id == id);
         }
 
-        // ---------- UPDATE ----------
         public void UpdateCar(int id, Car updatedCar)
         {
             Car car = GetCarById(id);
@@ -48,7 +45,6 @@ namespace BusinessLogical
             car.PricePerDay = updatedCar.PricePerDay;
         }
 
-        // ---------- DELETE ----------
         public void RemoveCar(int id)
         {
             Car car = GetCarById(id);
@@ -61,7 +57,7 @@ namespace BusinessLogical
         public void SeedSampleData()
         {
             if (cars.Count > 0)
-                return; // не дублировать данные, если список уже не пуст
+                return;
 
             AddCar(new Car { Brand = "Toyota Camry", Category = "Бизнес", PricePerDay = 3500 });
             AddCar(new Car { Brand = "Hyundai Solaris", Category = "Эконом", PricePerDay = 1500 });
@@ -70,7 +66,6 @@ namespace BusinessLogical
             AddCar(new Car { Brand = "Skoda Octavia", Category = "Средний", PricePerDay = 2000 });
         }
 
-        // ---------- БИЗНЕС-ФУНКЦИЯ 1: средняя цена аренды ----------
         public double GetAveragePrice()
         {
             if (cars.Count == 0)
@@ -79,7 +74,6 @@ namespace BusinessLogical
             return cars.Average(c => c.PricePerDay);
         }
 
-        // ---------- БИЗНЕС-ФУНКЦИЯ 2: группировка по классу авто ----------
         public Dictionary<string, List<Car>> GroupByCategory()
         {
             return cars

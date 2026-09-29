@@ -25,7 +25,6 @@ namespace WindowsFormsApp
             RefreshGrid();
         }
 
-        // Перечитывает список машин из Logic и обновляет таблицу + среднюю цену
         private void RefreshGrid()
         {
             carsBindingSource.DataSource = logic.GetAllCars();
