@@ -1,0 +1,17 @@
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\bin\Debug\WindowsFormsApp.exe.config
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\bin\Debug\WindowsFormsApp.exe
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\bin\Debug\WindowsFormsApp.pdb
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\bin\Debug\BusinessLogical.dll
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\bin\Debug\Model.dll
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\bin\Debug\BusinessLogical.pdb
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\bin\Debug\Model.pdb
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.csproj.AssemblyReference.cache
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.Form1.resources
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.Form2.resources
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.Properties.Resources.resources
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.csproj.GenerateResource.cache
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.csproj.CoreCompileInputs.cache
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsF.5F5EF213.Up2Date
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.exe
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.pdb
+C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.exe.config

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.dgvCars = new System.Windows.Forms.DataGridView();
             this.btnAdd = new System.Windows.Forms.Button();
             this.btnEdit = new System.Windows.Forms.Button();
@@ -42,7 +43,7 @@
             // 
             this.dgvCars.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCars.Location = new System.Drawing.Point(9, 10);
-            this.dgvCars.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvCars.Margin = new System.Windows.Forms.Padding(2);
             this.dgvCars.Name = "dgvCars";
             this.dgvCars.RowHeadersWidth = 51;
             this.dgvCars.RowTemplate.Height = 24;
@@ -52,7 +53,7 @@
             // btnAdd
             // 
             this.btnAdd.Location = new System.Drawing.Point(9, 222);
-            this.btnAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(2);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(174, 64);
             this.btnAdd.TabIndex = 1;
@@ -63,9 +64,9 @@
             // btnEdit
             // 
             this.btnEdit.Location = new System.Drawing.Point(188, 221);
-            this.btnEdit.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnEdit.Margin = new System.Windows.Forms.Padding(2);
             this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(173, 65);
+            this.btnEdit.Size = new System.Drawing.Size(174, 64);
             this.btnEdit.TabIndex = 2;
             this.btnEdit.Text = "Изменить";
             this.btnEdit.UseVisualStyleBackColor = true;
@@ -74,7 +75,7 @@
             // btnDelete
             // 
             this.btnDelete.Location = new System.Drawing.Point(9, 292);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(174, 64);
             this.btnDelete.TabIndex = 3;
@@ -85,9 +86,9 @@
             // btnGroupByCategory
             // 
             this.btnGroupByCategory.Location = new System.Drawing.Point(188, 292);
-            this.btnGroupByCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnGroupByCategory.Margin = new System.Windows.Forms.Padding(2);
             this.btnGroupByCategory.Name = "btnGroupByCategory";
-            this.btnGroupByCategory.Size = new System.Drawing.Size(173, 64);
+            this.btnGroupByCategory.Size = new System.Drawing.Size(174, 64);
             this.btnGroupByCategory.TabIndex = 4;
             this.btnGroupByCategory.Text = "По классам";
             this.btnGroupByCategory.UseVisualStyleBackColor = true;
@@ -99,7 +100,7 @@
             this.lblAveragePrice.Location = new System.Drawing.Point(363, 206);
             this.lblAveragePrice.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAveragePrice.Name = "lblAveragePrice";
-            this.lblAveragePrice.Size = new System.Drawing.Size(77, 13);
+            this.lblAveragePrice.Size = new System.Drawing.Size(88, 15);
             this.lblAveragePrice.TabIndex = 5;
             this.lblAveragePrice.Text = "Средняя цена";
             this.lblAveragePrice.Click += new System.EventHandler(this.label1_Click);
@@ -118,6 +119,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.DarkGray;
             this.ClientSize = new System.Drawing.Size(600, 366);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.lblAveragePrice);
@@ -126,9 +128,10 @@
             this.Controls.Add(this.btnEdit);
             this.Controls.Add(this.btnAdd);
             this.Controls.Add(this.dgvCars);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "Аренда авто";
             ((System.ComponentModel.ISupportInitialize)(this.dgvCars)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

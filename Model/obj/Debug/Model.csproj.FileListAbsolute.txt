@@ -1,0 +1,6 @@
+C:\уник\АИС\ПР_1\CarRentalApp\Model\bin\Debug\Model.dll
+C:\уник\АИС\ПР_1\CarRentalApp\Model\bin\Debug\Model.pdb
+C:\уник\АИС\ПР_1\CarRentalApp\Model\obj\Debug\Model.csproj.AssemblyReference.cache
+C:\уник\АИС\ПР_1\CarRentalApp\Model\obj\Debug\Model.csproj.CoreCompileInputs.cache
+C:\уник\АИС\ПР_1\CarRentalApp\Model\obj\Debug\Model.dll
+C:\уник\АИС\ПР_1\CarRentalApp\Model\obj\Debug\Model.pdb
