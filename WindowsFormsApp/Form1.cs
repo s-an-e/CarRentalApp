@@ -17,11 +17,13 @@ namespace WindowsFormsApp
         private Logic logic = new Logic();
         private BindingSource carsBindingSource = new BindingSource();
 
+        private Button[] _rotateButtons;
         public Form1()
         {
             InitializeComponent();
             dgvCars.DataSource = carsBindingSource;
             logic.SeedSampleData();
+            _rotateButtons = new[] { btnEdit, btnAdd, btnDelete, btnGroupByCategory };
             RefreshGrid();
         }
 
@@ -105,6 +107,20 @@ namespace WindowsFormsApp
             }
 
             MessageBox.Show(message, "Группировка по классам");
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            // Запоминаем текущие позиции
+            var positions = _rotateButtons.Select(b => b.Location).ToArray();
+
+            // Сдвигаем: каждая кнопка получает позицию следующей,
+            // последняя — позицию первой
+            for (int i = 0; i < _rotateButtons.Length; i++)
+            {
+                int next = (i + 1) % _rotateButtons.Length;
+                _rotateButtons[next].Location = positions[i];
+            }
         }
     }
 }

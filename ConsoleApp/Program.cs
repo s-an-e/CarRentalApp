@@ -17,6 +17,8 @@ namespace ConsoleApp
 
             while (!exit)
             {
+                ShowAllCars();
+                ShowAveragePrice();
                 PrintMenu();
                 string choice = Console.ReadLine();
 
@@ -26,18 +28,12 @@ namespace ConsoleApp
                         AddCar();
                         break;
                     case "2":
-                        ShowAllCars();
-                        break;
-                    case "3":
                         UpdateCar();
                         break;
-                    case "4":
+                    case "3":
                         RemoveCar();
                         break;
-                    case "5":
-                        ShowAveragePrice();
-                        break;
-                    case "6":
+                    case "4":
                         ShowGroupedByCategory();
                         break;
                     case "0":
@@ -47,6 +43,9 @@ namespace ConsoleApp
                         Console.WriteLine("Неверный пункт меню.\n");
                         break;
                 }
+                Console.WriteLine("Введите что-нибудь для продолжения.");
+                Console.ReadLine();
+                Console.Clear();
             }
         }
 
@@ -54,11 +53,9 @@ namespace ConsoleApp
         {
             Console.WriteLine("===== Прокат автомобилей =====");
             Console.WriteLine("1. Добавить автомобиль");
-            Console.WriteLine("2. Показать все автомобили");
-            Console.WriteLine("3. Изменить автомобиль");
-            Console.WriteLine("4. Удалить автомобиль");
-            Console.WriteLine("5. Средняя цена аренды");
-            Console.WriteLine("6. Группировка по классу");
+            Console.WriteLine("2. Изменить автомобиль");
+            Console.WriteLine("3. Удалить автомобиль");
+            Console.WriteLine("4. Группировка по классу");
             Console.WriteLine("0. Выход");
             Console.Write("Выберите пункт: ");
         }
