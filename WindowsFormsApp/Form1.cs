@@ -8,7 +8,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Model;
-using BusinessLogical;
 
 namespace WindowsFormsApp
 {
@@ -121,6 +120,11 @@ namespace WindowsFormsApp
                 int next = (i + 1) % _rotateButtons.Length;
                 _rotateButtons[next].Location = positions[i];
             }
+        }
+
+        private void dgvCars_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

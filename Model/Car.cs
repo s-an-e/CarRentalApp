@@ -29,7 +29,7 @@ namespace Model
 
         public void AddCar(Car car)
         {
-            car.Id = cars.Count == 0 ? 1 : cars.Max(c => c.Id) + 1;
+            car.Id = cars.Count + 1;
             cars.Add(car);
         }
 
@@ -40,7 +40,11 @@ namespace Model
 
         public Car GetCarById(int id)
         {
-            return cars.FirstOrDefault(c => c.Id == id);
+            if (id < cars.Count - 1)
+            {
+                return cars[id];
+            }
+            else { return null; }
         }
 
         public void UpdateCar(int id, Car updatedCar)
@@ -48,10 +52,10 @@ namespace Model
             Car car = GetCarById(id);
             if (car == null)
                 throw new ArgumentException($"Автомобиль с Id={id} не найден");
-
-            car.Brand = updatedCar.Brand;
-            car.Category = updatedCar.Category;
-            car.PricePerDay = updatedCar.PricePerDay;
+            else
+            {
+                cars[id] = updatedCar;
+            }
         }
 
         public void RemoveCar(int id)
@@ -59,8 +63,10 @@ namespace Model
             Car car = GetCarById(id);
             if (car == null)
                 throw new ArgumentException($"Автомобиль с Id={id} не найден");
-
-            cars.Remove(car);
+            else
+            {
+                cars.RemoveAt(id);
+            }
         }
 
         public void SeedSampleData()
