@@ -4,3 +4,9 @@ C:\уник\АИС\ПР_1\CarRentalApp\Model\obj\Debug\Model.csproj.AssemblyRefe
 C:\уник\АИС\ПР_1\CarRentalApp\Model\obj\Debug\Model.csproj.CoreCompileInputs.cache
 C:\уник\АИС\ПР_1\CarRentalApp\Model\obj\Debug\Model.dll
 C:\уник\АИС\ПР_1\CarRentalApp\Model\obj\Debug\Model.pdb
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\Model\bin\Debug\Model.dll
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\Model\bin\Debug\Model.pdb
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\Model\obj\Debug\Model.csproj.AssemblyReference.cache
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\Model\obj\Debug\Model.csproj.CoreCompileInputs.cache
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\Model\obj\Debug\Model.dll
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\Model\obj\Debug\Model.pdb

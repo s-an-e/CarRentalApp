@@ -15,3 +15,19 @@ C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsF.5F5EF2
 C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.exe
 C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.pdb
 C:\уник\АИС\ПР_1\CarRentalApp\WindowsFormsApp\obj\Debug\WindowsFormsApp.exe.config
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\bin\Debug\WindowsFormsApp.exe.config
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\bin\Debug\WindowsFormsApp.exe
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\bin\Debug\WindowsFormsApp.pdb
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\bin\Debug\BusinessLogical.dll
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\bin\Debug\Model.dll
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\bin\Debug\BusinessLogical.pdb
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\bin\Debug\Model.pdb
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\obj\Debug\WindowsFormsApp.csproj.AssemblyReference.cache
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\obj\Debug\WindowsFormsApp.Form1.resources
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\obj\Debug\WindowsFormsApp.Form2.resources
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\obj\Debug\WindowsFormsApp.Properties.Resources.resources
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\obj\Debug\WindowsFormsApp.csproj.GenerateResource.cache
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\obj\Debug\WindowsFormsApp.csproj.CoreCompileInputs.cache
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\obj\Debug\WindowsF.5F5EF213.Up2Date
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\obj\Debug\WindowsFormsApp.exe
+C:\Users\PC\Desktop\C# и C++ проекты\АИС\WindowsFormsApp\obj\Debug\WindowsFormsApp.pdb

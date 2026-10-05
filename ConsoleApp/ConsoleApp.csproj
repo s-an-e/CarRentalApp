@@ -50,10 +50,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\BusinessLogical\BusinessLogical.csproj">
-      <Project>{90efe37e-1001-4789-a41f-ef063ec187e7}</Project>
-      <Name>BusinessLogical</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Model\Model.csproj">
       <Project>{39339392-5a63-4831-b179-ff9ec846810b}</Project>
       <Name>Model</Name>

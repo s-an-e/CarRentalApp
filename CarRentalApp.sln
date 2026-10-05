@@ -1,11 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.37710.0
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12217.157 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Model", "Model\Model.csproj", "{39339392-5A63-4831-B179-FF9EC846810B}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogical", "BusinessLogical\BusinessLogical.csproj", "{90EFE37E-1001-4789-A41F-EF063EC187E7}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp", "ConsoleApp\ConsoleApp.csproj", "{D7B2A292-64E0-4695-9596-9923FDA603BA}"
 EndProject
@@ -21,10 +19,6 @@ Global
 		{39339392-5A63-4831-B179-FF9EC846810B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{39339392-5A63-4831-B179-FF9EC846810B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{39339392-5A63-4831-B179-FF9EC846810B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{90EFE37E-1001-4789-A41F-EF063EC187E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{90EFE37E-1001-4789-A41F-EF063EC187E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{90EFE37E-1001-4789-A41F-EF063EC187E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{90EFE37E-1001-4789-A41F-EF063EC187E7}.Release|Any CPU.Build.0 = Release|Any CPU
 		{D7B2A292-64E0-4695-9596-9923FDA603BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{D7B2A292-64E0-4695-9596-9923FDA603BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D7B2A292-64E0-4695-9596-9923FDA603BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
