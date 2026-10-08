@@ -14,6 +14,7 @@ namespace Model
         public string Category { get; set; }
         public double PricePerDay { get; set; }
     }
+
     /// <summary>
     /// Бизнес-логика: хранение списка автомобилей, CRUD-операции
     /// и функции обработки данных
@@ -29,7 +30,7 @@ namespace Model
 
         public void AddCar(Car car)
         {
-            car.Id = cars.Count + 1;
+            car.Id = cars.Count == 0 ? 1 : cars.Max(c => c.Id) + 1;
             cars.Add(car);
         }
 
@@ -40,35 +41,32 @@ namespace Model
 
         public Car GetCarById(int id)
         {
-            if (id < cars.Count - 1)
-            {
-                return cars[id];
-            }
-            else { return null; }
+            return cars.FirstOrDefault(c => c.Id == id);
         }
 
+        // UPDATE
         public void UpdateCar(int id, Car updatedCar)
         {
             Car car = GetCarById(id);
             if (car == null)
                 throw new ArgumentException($"Автомобиль с Id={id} не найден");
-            else
-            {
-                cars[id] = updatedCar;
-            }
+
+            car.Brand = updatedCar.Brand;
+            car.Category = updatedCar.Category;
+            car.PricePerDay = updatedCar.PricePerDay;
         }
 
+        // DELETE
         public void RemoveCar(int id)
         {
             Car car = GetCarById(id);
             if (car == null)
                 throw new ArgumentException($"Автомобиль с Id={id} не найден");
-            else
-            {
-                cars.RemoveAt(id);
-            }
+
+            cars.Remove(car);
         }
 
+        // Тестовые данные
         public void SeedSampleData()
         {
             if (cars.Count > 0)
@@ -81,6 +79,7 @@ namespace Model
             AddCar(new Car { Brand = "Skoda Octavia", Category = "Средний", PricePerDay = 2000 });
         }
 
+        // БИЗНЕС-ФУНКЦИЯ 1: средняя цена аренды
         public double GetAveragePrice()
         {
             if (cars.Count == 0)
@@ -89,6 +88,7 @@ namespace Model
             return cars.Average(c => c.PricePerDay);
         }
 
+        // БИЗНЕС-ФУНКЦИЯ 2: группировка по классу авто
         public Dictionary<string, List<Car>> GroupByCategory()
         {
             return cars
