@@ -15,11 +15,18 @@ namespace WindowsFormsApp
     {
         public Car ResultCar { get; private set; }
 
+        /// <summary>
+        /// Создаёт окно для добавления нового автомобиля
+        /// </summary>
         public Form2()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Создаёт окно для редактирования автомобиля
+        /// </summary>
+        /// <param name="existingCar">Автомобиль</param>
         public Form2(Car existingCar) : this()
         {
             txtBrand.Text = existingCar.Brand;
@@ -42,6 +49,9 @@ namespace WindowsFormsApp
 
         }
 
+        /// <summary>
+        /// Проверяет введённые данные
+        /// </summary>
         private void btnOk_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtBrand.Text))

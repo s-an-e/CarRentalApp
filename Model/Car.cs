@@ -23,28 +23,49 @@ namespace Model
     {
         private List<Car> cars;
 
+        /// <summary>
+        /// Создаёт объект бизнес-логики с пустым списком автомобилей
+        /// </summary>
         public Logic()
         {
             cars = new List<Car>();
         }
 
+        /// <summary>
+        /// Добавляет автомобиль в список и автоматически присваивает ему Id
+        /// </summary>
+        /// <param name="car">Автомобиль, который нужно добавить</param>
         public void AddCar(Car car)
         {
             car.Id = cars.Count == 0 ? 1 : cars.Max(c => c.Id) + 1;
             cars.Add(car);
         }
 
+        /// <summary>
+        /// Возвращает список всех автомобилей
+        /// </summary>
+        /// <returns>Список объектов Car, если автомобилей нет - пустой список</returns>
         public List<Car> GetAllCars()
         {
             return cars;
         }
 
+        /// <summary>
+        /// Ищет автомобиль по его уникальному Id
+        /// </summary>
+        /// <param name="id">Id искомого автомобиля</param>
+        /// <returns>Найденный автомобиль или null, если такого Id нет</returns>
         public Car GetCarById(int id)
         {
             return cars.FirstOrDefault(c => c.Id == id);
         }
 
-        // UPDATE
+        /// <summary>
+        /// Изменяет марку, класс и цену существующего автомобиля
+        /// </summary>
+        /// <param name="id">Id автомобиля, который нужно изменить</param>
+        /// <param name="updatedCar">Объект с новыми значениями марки, класса и цены</param>
+        /// <exception cref="ArgumentException">Автомобиль с таким Id не найден</exception>
         public void UpdateCar(int id, Car updatedCar)
         {
             Car car = GetCarById(id);
@@ -56,7 +77,11 @@ namespace Model
             car.PricePerDay = updatedCar.PricePerDay;
         }
 
-        // DELETE
+        /// <summary>
+        /// Удаляет автомобиль из списка по его Id
+        /// </summary>
+        /// <param name="id">Id автомобиля, который нужно удалить</param>
+        /// <exception cref="ArgumentException">Автомобиль с таким Id не найден</exception>
         public void RemoveCar(int id)
         {
             Car car = GetCarById(id);
@@ -66,7 +91,10 @@ namespace Model
             cars.Remove(car);
         }
 
-        // Тестовые данные
+        /// <summary>
+        /// Заполняет список тестовыми автомобилями, чтобы не вводить данные вручную.
+        /// Если в списке уже есть автомобили, ничего не делает
+        /// </summary>
         public void SeedSampleData()
         {
             if (cars.Count > 0)
@@ -79,7 +107,10 @@ namespace Model
             AddCar(new Car { Brand = "Skoda Octavia", Category = "Средний", PricePerDay = 2000 });
         }
 
-        // БИЗНЕС-ФУНКЦИЯ 1: средняя цена аренды
+        /// <summary>
+        /// БИЗНЕС-ФУНКЦИЯ 1. Считает среднюю цену аренды в сутки по всем автомобилям
+        /// </summary>
+        /// <returns>Средняя цена</returns>
         public double GetAveragePrice()
         {
             if (cars.Count == 0)
@@ -88,7 +119,12 @@ namespace Model
             return cars.Average(c => c.PricePerDay);
         }
 
-        // БИЗНЕС-ФУНКЦИЯ 2: группировка по классу авто
+        /// <summary>
+        /// БИЗНЕС-ФУНКЦИЯ 2. Группирует автомобили по классу
+        /// </summary>
+        /// <returns>
+        /// Словарь, где ключ - класс автомобиля, а значение - список автомобилей этого класса.
+        /// </returns>
         public Dictionary<string, List<Car>> GroupByCategory()
         {
             return cars

@@ -17,15 +17,29 @@ namespace WindowsFormsApp
         private BindingSource carsBindingSource = new BindingSource();
 
         private Button[] _rotateButtons;
+
+        /// <summary>
+        /// Создаёт главное окно, настраивает таблицу и показывает тестовые данные
+        /// </summary>
         public Form1()
         {
             InitializeComponent();
             dgvCars.DataSource = carsBindingSource;
+
+            dgvCars.AllowUserToAddRows = false;
+            dgvCars.AllowUserToDeleteRows = false;
+            dgvCars.ReadOnly = true;
+            dgvCars.MultiSelect = false;
+            dgvCars.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
             logic.SeedSampleData();
             _rotateButtons = new[] { btnEdit, btnAdd, btnDelete, btnGroupByCategory };
             RefreshGrid();
         }
 
+        /// <summary>
+        /// Перечитывает список автомобилей из бизнес-логики, обновляет таблицу и надпись со средней ценой
+        /// </summary>
         private void RefreshGrid()
         {
             carsBindingSource.DataSource = logic.GetAllCars();
@@ -40,6 +54,9 @@ namespace WindowsFormsApp
 
         }
 
+        /// <summary>
+        /// Открывает окно ввода
+        /// </summary>
         private void btnAdd_Click(object sender, EventArgs e)
         {
             Form2 form2 = new Form2();
@@ -51,15 +68,18 @@ namespace WindowsFormsApp
             }
         }
 
+        /// <summary>
+        /// Открывает окно редактирования
+        /// </summary>
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            if (dgvCars.CurrentRow == null)
+            Car selectedCar = dgvCars.CurrentRow?.DataBoundItem as Car;
+
+            if (selectedCar == null)
             {
                 MessageBox.Show("Выберите автомобиль в таблице.");
                 return;
             }
-
-            Car selectedCar = (Car)dgvCars.CurrentRow.DataBoundItem;
 
             Form2 form2 = new Form2(selectedCar);
 
@@ -70,20 +90,26 @@ namespace WindowsFormsApp
             }
         }
 
+        /// <summary>
+        /// Удаляет выбранный в таблице автомобиль
+        /// </summary>
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (dgvCars.CurrentRow == null)
+            Car selectedCar = dgvCars.CurrentRow?.DataBoundItem as Car;
+
+            if (selectedCar == null)
             {
                 MessageBox.Show("Выберите автомобиль в таблице.");
                 return;
             }
 
-            Car selectedCar = (Car)dgvCars.CurrentRow.DataBoundItem;
-
             logic.RemoveCar(selectedCar.Id);
             RefreshGrid();
         }
 
+        /// <summary>
+        /// Показывает автомобили, сгруппированные по классу
+        /// </summary>
         private void btnGroupByCategory_Click(object sender, EventArgs e)
         {
             var grouped = logic.GroupByCategory();
