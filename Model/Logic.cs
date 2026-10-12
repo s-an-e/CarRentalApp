@@ -4,91 +4,89 @@ using System.Linq;
 
 namespace Model
 {
-
-
     /// <summary>
-    /// Бизнес-логика: хранение списка автомобилей, CRUD-операции
-    /// и функции обработки данных
+    /// Бизнес-логика системы проката: CRUD-операции и функции обработки данных.
+    /// Данные хранятся во внешнем репозитории <see cref="IRepository{T}"/>.
     /// </summary>
     public class Logic
     {
-        private List<Car> cars;
+        private readonly IRepository<Car> _repository;
 
         /// <summary>
-        /// Создаёт объект бизнес-логики с пустым списком автомобилей
+        /// Создаёт объект бизнес-логики, работающий с указанным репозиторием.
         /// </summary>
-        public Logic()
+        /// <param name="repository">Реализация репозитория для сущности <see cref="Car"/>.</param>
+        public Logic(IRepository<Car> repository)
         {
-            cars = new List<Car>();
+            _repository = repository;
         }
 
         /// <summary>
-        /// Добавляет автомобиль в список и автоматически присваивает ему Id
+        /// Добавляет автомобиль в хранилище.
         /// </summary>
-        /// <param name="car">Автомобиль, который нужно добавить</param>
+        /// <param name="car">Автомобиль, который нужно добавить.</param>
         public void AddCar(Car car)
         {
-            car.Id = cars.Count == 0 ? 1 : cars.Max(c => c.Id) + 1;
-            cars.Add(car);
+            _repository.Add(car);
         }
 
         /// <summary>
-        /// Возвращает список всех автомобилей
+        /// Возвращает список всех автомобилей.
         /// </summary>
-        /// <returns>Список объектов Car, если автомобилей нет - пустой список</returns>
+        /// <returns>Список объектов <see cref="Car"/>; пустой список, если данных нет.</returns>
         public List<Car> GetAllCars()
         {
-            return cars;
+            return _repository.ReadAll();
         }
 
         /// <summary>
-        /// Ищет автомобиль по его уникальному Id
+        /// Ищет автомобиль по его уникальному идентификатору.
         /// </summary>
-        /// <param name="id">Id искомого автомобиля</param>
-        /// <returns>Найденный автомобиль или null, если такого Id нет</returns>
+        /// <param name="id">Идентификатор искомого автомобиля.</param>
+        /// <returns>Найденный автомобиль или <c>null</c>, если такого Id нет.</returns>
         public Car GetCarById(int id)
         {
-            return cars.FirstOrDefault(c => c.Id == id);
+            return _repository.ReadById(id);
         }
 
         /// <summary>
-        /// Изменяет марку, класс и цену существующего автомобиля
+        /// Изменяет марку, класс и цену существующего автомобиля.
         /// </summary>
-        /// <param name="id">Id автомобиля, который нужно изменить</param>
-        /// <param name="updatedCar">Объект с новыми значениями марки, класса и цены</param>
-        /// <exception cref="ArgumentException">Автомобиль с таким Id не найден</exception>
+        /// <param name="id">Идентификатор автомобиля, который нужно изменить.</param>
+        /// <param name="updatedCar">Объект с новыми значениями марки, класса и цены.</param>
+        /// <exception cref="ArgumentException">Автомобиль с таким Id не найден.</exception>
         public void UpdateCar(int id, Car updatedCar)
         {
-            Car car = GetCarById(id);
+            var car = _repository.ReadById(id);
             if (car == null)
                 throw new ArgumentException($"Автомобиль с Id={id} не найден");
 
             car.Brand = updatedCar.Brand;
             car.Category = updatedCar.Category;
             car.PricePerDay = updatedCar.PricePerDay;
+            _repository.Update(car);
         }
 
         /// <summary>
-        /// Удаляет автомобиль из списка по его Id
+        /// Удаляет автомобиль из хранилища по его идентификатору.
         /// </summary>
-        /// <param name="id">Id автомобиля, который нужно удалить</param>
-        /// <exception cref="ArgumentException">Автомобиль с таким Id не найден</exception>
+        /// <param name="id">Идентификатор автомобиля, который нужно удалить.</param>
+        /// <exception cref="ArgumentException">Автомобиль с таким Id не найден.</exception>
         public void RemoveCar(int id)
         {
-            Car car = GetCarById(id);
+            var car = _repository.ReadById(id);
             if (car == null)
                 throw new ArgumentException($"Автомобиль с Id={id} не найден");
 
-            cars.Remove(car);
+            _repository.Delete(id);
         }
 
         /// <summary>
-        /// Заполняет список тестовыми автомобилями, чтобы не вводить данные вручную.
-        /// Если в списке уже есть автомобили, ничего не делает
+        /// Заполняет хранилище тестовыми автомобилями, если оно пустое.
         /// </summary>
         public void SeedSampleData()
         {
-            if (cars.Count > 0)
+            if (_repository.ReadAll().Count > 0)
                 return;
 
             AddCar(new Car { Brand = "Toyota Camry", Category = "Бизнес", PricePerDay = 3500 });
@@ -99,11 +97,12 @@ namespace Model
         }
 
         /// <summary>
-        /// БИЗНЕС-ФУНКЦИЯ 1. Считает среднюю цену аренды в сутки по всем автомобилям
+        /// БИЗНЕС-ФУНКЦИЯ 1. Считает среднюю цену аренды в сутки по всем автомобилям.
         /// </summary>
-        /// <returns>Средняя цена</returns>
+        /// <returns>Средняя цена; 0, если список пуст.</returns>
         public double GetAveragePrice()
         {
+            var cars = _repository.ReadAll();
             if (cars.Count == 0)
                 return 0;
 
@@ -111,16 +110,17 @@ namespace Model
         }
 
         /// <summary>
-        /// БИЗНЕС-ФУНКЦИЯ 2. Группирует автомобили по классу
+        /// БИЗНЕС-ФУНКЦИЯ 2. Группирует автомобили по классу.
         /// </summary>
         /// <returns>
-        /// Словарь, где ключ - класс автомобиля, а значение - список автомобилей этого класса.
+        /// Словарь, где ключ — класс автомобиля,
+        /// а значение — список автомобилей этого класса.
         /// </returns>
         public Dictionary<string, List<Car>> GroupByCategory()
         {
-            return cars
-                .GroupBy(c => c.Category)
-                .ToDictionary(g => g.Key, g => g.ToList());
+            return _repository.ReadAll()
+                              .GroupBy(c => c.Category)
+                              .ToDictionary(g => g.Key, g => g.ToList());
         }
     }
 }
