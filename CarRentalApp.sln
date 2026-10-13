@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp", "ConsoleApp\Co
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsFormsApp", "WindowsFormsApp\WindowsFormsApp.csproj", "{F14030E3-AD1B-4DD4-814B-BF12B49F39A1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataAccessLayer\DataAccessLayer.csproj", "{E6C34641-2587-439C-98FD-2EAA4D0235B5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataAccessLayer\DataAccessLayer.csproj", "{237E2A80-B705-4046-AC63-C019C56D4D5C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +29,10 @@ Global
 		{F14030E3-AD1B-4DD4-814B-BF12B49F39A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F14030E3-AD1B-4DD4-814B-BF12B49F39A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F14030E3-AD1B-4DD4-814B-BF12B49F39A1}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E6C34641-2587-439C-98FD-2EAA4D0235B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E6C34641-2587-439C-98FD-2EAA4D0235B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E6C34641-2587-439C-98FD-2EAA4D0235B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E6C34641-2587-439C-98FD-2EAA4D0235B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{237E2A80-B705-4046-AC63-C019C56D4D5C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{237E2A80-B705-4046-AC63-C019C56D4D5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{237E2A80-B705-4046-AC63-C019C56D4D5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{237E2A80-B705-4046-AC63-C019C56D4D5C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

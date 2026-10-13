@@ -1,35 +1,25 @@
-﻿using Model;
-using Microsoft.EntityFrameworkCore;
+﻿using System.Data.Entity;
+using Model;
 
 namespace DataAccessLayer
 {
+    /// <summary>
+    /// Контекст Entity Framework: описывает подключение к базе данных и набор таблиц.
+    /// Выполняет роль Unit of Work: накапливает изменения и отправляет их в БД при вызове SaveChanges
+    /// </summary>
     public class AppDbContext : DbContext
     {
+        /// <summary>
+        /// Таблица автомобилей (Cars) в базе данных
+        /// </summary>
         public DbSet<Car> Cars { get; set; }
 
         /// <summary>
-        /// Инициализирует новый экземпляр <see cref="AppDbContext"/>.
-        /// При создании проверяет существование базы данных и при необходимости создаёт её
-        /// вместе со схемой (метод <see cref="DatabaseFacade.EnsureCreated"/>).
+        /// Создаёт контекст, использующий строку подключения "AisDb" из App.config.
+        /// Если базы данных ещё нет, EF создаёт её вместе с таблицей при первом обращении
         /// </summary>
-        public AppDbContext()
+        public AppDbContext() : base("name=AisDb")
         {
-            Database.EnsureCreated();
-        }
-
-        /// <summary>
-        /// Настраивает параметры подключения контекста к базе данных.
-        /// Переопределяется для указания конкретного провайдера СУБД и строки подключения.
-        /// </summary>
-        /// <param name="optionsBuilder">
-        /// Построитель параметров, через который задаётся провайдер (например, SQL Server)
-        /// и строка подключения.
-        /// </param>
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            // Пример под SQL Server LocalDB:
-            optionsBuilder.UseSqlServer(
-                @"Server=(localdb)\MSSQLLocalDB;Database=AisDb;Trusted_Connection=True;");
         }
     }
 }

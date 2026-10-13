@@ -8,12 +8,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Model;
+using DataAccessLayer;
 
 namespace WindowsFormsApp
 {
     public partial class Form1 : Form
     {
-        private Logic logic = new Logic();
+        private Logic logic = new Logic(new EntityRepository<Car>());
         private BindingSource carsBindingSource = new BindingSource();
 
         private Button[] _rotateButtons;

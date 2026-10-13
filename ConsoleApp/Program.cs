@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using System.Globalization;
 using Model;
+using DataAccessLayer;
 
 namespace ConsoleApp
 {
     class Program
     {
-        static Logic logic = new Logic();
+        static Logic logic = new Logic(new EntityRepository<Car>());
 
         static readonly string[] Categories = { "Эконом", "Средний", "Бизнес", "Внедорожник" };
 

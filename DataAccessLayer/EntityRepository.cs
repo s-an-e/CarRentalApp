@@ -1,20 +1,30 @@
-﻿using Model;
+﻿using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
+using Model;
 
 namespace DataAccessLayer
 {
+    /// <summary>
+    /// Репозиторий на основе Entity Framework: SQL-запросы генерирует сам EF
+    /// </summary>
+    /// <typeparam name="T">Тип сущности, реализующий IDomainObject</typeparam>
     public class EntityRepository<T> : IRepository<T> where T : class, IDomainObject
     {
         private readonly AppDbContext _context;
 
+        /// <summary>
+        /// Создаёт репозиторий и контекст базы данных, с которым он будет работать
+        /// </summary>
         public EntityRepository()
         {
             _context = new AppDbContext();
         }
 
         /// <summary>
-        /// Добавляет сущность в базу данных и сохраняет изменения.
+        /// Добавляет сущность в базу данных. После сохранения EF записывает присвоенный базой Id в объект
         /// </summary>
-        /// <param name="item">Добавляемая сущность.</param>
+        /// <param name="item">Добавляемая сущность</param>
         public void Add(T item)
         {
             _context.Set<T>().Add(item);
@@ -22,13 +32,12 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Удаляет сущность из базы данных по её идентификатору.
-        /// Если сущность не найдена, операция не выполняется.
+        /// Удаляет сущность по Id. Если такой сущности нет, ничего не делает
         /// </summary>
-        /// <param name="id">Идентификатор удаляемой сущности.</param>
+        /// <param name="id">Id удаляемой сущности</param>
         public void Delete(int id)
         {
-            var item = _context.Set<T>().Find(id);
+            T item = _context.Set<T>().Find(id);
             if (item != null)
             {
                 _context.Set<T>().Remove(item);
@@ -37,25 +46,31 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Возвращает список всех сущностей из базы данных.
+        /// Возвращает все сущности из таблицы
         /// </summary>
-        /// <returns>Список всех сущностей типа <typeparamref name="T"/>.</returns>
-        public List<T> ReadAll() => _context.Set<T>().ToList();
+        /// <returns>Список сущностей, при отсутствии данных - пустой список</returns>
+        public List<T> ReadAll()
+        {
+            return _context.Set<T>().ToList();
+        }
 
         /// <summary>
-        /// Возвращает сущность по её идентификатору.
+        /// Ищет сущность по Id
         /// </summary>
-        /// <param name="id">Идентификатор сущности.</param>
-        /// <returns>Найденная сущность или <c>null</c>.</returns>
-        public T ReadById(int id) => _context.Set<T>().Find(id);
+        /// <param name="id">Id искомой сущности</param>
+        /// <returns>Найденная сущность или null</returns>
+        public T ReadById(int id)
+        {
+            return _context.Set<T>().Find(id);
+        }
 
         /// <summary>
-        /// Обновляет сущность в базе данных и сохраняет изменения.
+        /// Сохраняет изменённые значения сущности в базе данных
         /// </summary>
-        /// <param name="item">Сущность с новыми значениями свойств.</param>
+        /// <param name="item">Сущность с новыми значениями</param>
         public void Update(T item)
         {
-            _context.Set<T>().Update(item);
+            _context.Entry(item).State = EntityState.Modified;
             _context.SaveChanges();
         }
     }
