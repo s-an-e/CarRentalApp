@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Model
+namespace DataAccessLayer
 {
     /// <summary>
     /// Обобщённый интерфейс репозитория, описывающий базовые CRUD-операции
@@ -10,13 +10,13 @@ namespace Model
     /// Тип сущности, с которой работает репозиторий.
     /// Должен реализовывать <see cref="IDomainObject"/>.
     /// </typeparam>
-    public interface IRepository<T> where T : IDomainObject
+    public interface IRepository<IDomainObject>
     {
         /// <summary>
         /// Добавляет новую сущность в хранилище.
         /// </summary>
         /// <param name="item">Экземпляр сущности для добавления.</param>
-        void Add(T item);
+        void Add(IDomainObject item);
 
         /// <summary>
         /// Удаляет сущность из хранилища по её идентификатору.
@@ -28,7 +28,7 @@ namespace Model
         /// Возвращает список всех сущностей из хранилища.
         /// </summary>
         /// <returns>Список всех сущностей типа <typeparamref name="T"/>.</returns>
-        List<T> ReadAll();
+        List<IDomainObject> ReadAll();
 
         /// <summary>
         /// Возвращает сущность по её идентификатору.
@@ -37,12 +37,12 @@ namespace Model
         /// <returns>
         /// Найденная сущность или <c>null</c>, если сущность с таким идентификатором не найдена.
         /// </returns>
-        T ReadById(int id);
+        IDomainObject ReadById(int id);
 
         /// <summary>
         /// Обновляет существующую сущность в хранилище.
         /// </summary>
         /// <param name="item">Сущность с изменёнными значениями свойств.</param>
-        void Update(T item);
+        void Update(IDomainObject item);
     }
 }

@@ -1,15 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Model;
 
-namespace Model
+namespace DataAccessLayer
 {
     /// <summary>
     /// Бизнес-логика системы проката: CRUD-операции и функции обработки данных.
     /// Данные хранятся во внешнем репозитории <see cref="IRepository{T}"/>.
     /// </summary>
     public class Logic
-    {
+    {   
         private readonly IRepository<Car> _repository;
 
         /// <summary>
