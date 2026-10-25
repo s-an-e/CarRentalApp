@@ -67,11 +67,13 @@
     <Compile Include="AppDbContext.cs" />
     <Compile Include="DapperRepository.cs" />
     <Compile Include="EntityRepository.cs" />
-    <Compile Include="IRepository.cs" />
-    <Compile Include="Logic.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Abstractions\Abstractions.csproj">
+      <Project>{89007ae9-1ada-45d1-8a06-989bc4b8ffec}</Project>
+      <Name>Abstractions</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Model\Model.csproj">
       <Project>{39339392-5a63-4831-b179-ff9ec846810b}</Project>
       <Name>Model</Name>

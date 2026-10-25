@@ -1,4 +1,6 @@
-﻿namespace Model
+﻿using Abstractions;
+
+namespace Model
 {
     /// <summary>
     /// Сущность "Автомобиль" в системе проката

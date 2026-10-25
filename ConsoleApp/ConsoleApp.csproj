@@ -61,6 +61,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Abstractions\Abstractions.csproj">
+      <Project>{89007ae9-1ada-45d1-8a06-989bc4b8ffec}</Project>
+      <Name>Abstractions</Name>
+    </ProjectReference>
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj">
       <Project>{237e2a80-b705-4046-ac63-c019c56d4d5c}</Project>
       <Name>DataAccessLayer</Name>

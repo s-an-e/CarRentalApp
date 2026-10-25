@@ -1,9 +1,9 @@
-﻿using System;
+﻿using Abstractions;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using Model;
 
-namespace DataAccessLayer
+namespace Model
 {
     /// <summary>
     /// Бизнес-логика системы проката: CRUD-операции и функции обработки данных.

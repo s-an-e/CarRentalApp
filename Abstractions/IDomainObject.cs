@@ -1,4 +1,4 @@
-﻿namespace Model
+﻿namespace Abstractions
 {
     /// <summary>
     /// Базовый интерфейс для всех сущностей предметной области.

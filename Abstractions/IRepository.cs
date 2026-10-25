@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
-using Model;
 
-namespace DataAccessLayer
+namespace Abstractions
 {
     /// <summary>
     /// Обобщённый интерфейс репозитория, описывающий базовые CRUD-операции
