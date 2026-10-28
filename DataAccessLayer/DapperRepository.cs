@@ -14,16 +14,16 @@ namespace DataAccessLayer
     /// Репозиторий на основе Dapper: SQL-запросы пишутся вручную, а результат запроса Dapper преобразует в объекты
     /// </summary>
     /// <typeparam name="T">Тип сущности (автомобиль)</typeparam>
-    public class DapperRepository<T> : IRepository<T> where T : Car
+    public class DapperRepository<T> : IRepository<Car>
     {
-        private readonly string connectionString =
+      private readonly string connectionString =
             ConfigurationManager.ConnectionStrings["AisDb"].ConnectionString;
 
         /// <summary>
         /// Добавляет автомобиль в таблицу Cars
         /// </summary>
         /// <param name="item">Добавляемый автомобиль</param>
-        public void Add(T item)
+        public void Add(Car item)
         {
             string script = "INSERT INTO Cars (Brand, Category, PricePerDay) VALUES('"
                 + item.Brand + "', '" + item.Category + "', "
@@ -45,11 +45,11 @@ namespace DataAccessLayer
         /// Возвращает все автомобили из таблицы Cars
         /// </summary>
         /// <returns>Список автомобилей, при отсутствии данных - пустой список</returns>
-        public List<T> ReadAll()
+        public List<Car> ReadAll()
         {
             using (IDbConnection db = new SqlConnection(connectionString))
             {
-                return db.Query<T>("SELECT * FROM Cars ").ToList();
+                return db.Query<Car>("SELECT * FROM Cars ").ToList();
             }
         }
 
@@ -58,11 +58,11 @@ namespace DataAccessLayer
         /// </summary>
         /// <param name="id">Id искомого автомобиля</param>
         /// <returns>Найденный автомобиль или null</returns>
-        public T ReadById(int id)
+        public Car ReadById(int id)
         {
             using (IDbConnection db = new SqlConnection(connectionString))
             {
-                return db.Query<T>("SELECT * FROM Cars WHERE Id = " + id).FirstOrDefault();
+                return db.Query<Car>("SELECT * FROM Cars WHERE Id = " + id).FirstOrDefault();
             }
         }
 
@@ -70,7 +70,7 @@ namespace DataAccessLayer
         /// Обновляет марку, класс и цену автомобиля с тем же Id
         /// </summary>
         /// <param name="item">Автомобиль с новыми значениями</param>
-        public void Update(T item)
+        public void Update(Car item)
         {
             string script = "UPDATE Cars SET Brand = '" + item.Brand
                 + "', Category = '" + item.Category
