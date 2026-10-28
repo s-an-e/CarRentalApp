@@ -2,95 +2,95 @@
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.Linq;
-using Dapper;
 using Abstractions;
+using Dapper;
+using Model;
 
 namespace DataAccessLayer
 {
     /// <summary>
-    /// Репозиторий на основе Dapper: SQL пишем сами, а Dapper превращает строки результата в объекты
+    /// Репозиторий на основе Dapper: SQL-запросы пишутся вручную, а результат запроса Dapper преобразует в объекты
     /// </summary>
-    /// <typeparam name="T">Тип сущности, реализующий IDomainObject</typeparam>
-    public class DapperRepository<T> : IRepository<T> where T : IDomainObject
+    /// <typeparam name="T">Тип сущности (автомобиль)</typeparam>
+    public class DapperRepository<T> : IRepository<T> where T : Car
     {
-        private readonly string _connectionString =
+        private readonly string connectionString =
             ConfigurationManager.ConnectionStrings["AisDb"].ConnectionString;
 
-        private readonly string _table = typeof(T).Name + "s";
-
-        private readonly string[] _columns = typeof(T).GetProperties()
-            .Select(p => p.Name)
-            .Where(name => name != "Id")
-            .ToArray();
-
         /// <summary>
-        /// Добавляет сущность и записывает в неё Id, который выдала база данных
+        /// Добавляет автомобиль в таблицу Cars
         /// </summary>
-        /// <param name="item">Добавляемая сущность</param>
+        /// <param name="item">Добавляемый автомобиль</param>
         public void Add(T item)
         {
-            string names = string.Join(", ", _columns);
-            string values = string.Join(", ", _columns.Select(c => "@" + c));
-            string sql = $"INSERT INTO {_table} ({names}) VALUES ({values}); " +
-                         "SELECT CAST(SCOPE_IDENTITY() AS INT);";
-
-            using (IDbConnection db = new SqlConnection(_connectionString))
-            {
-                item.Id = db.QuerySingle<int>(sql, item);
-            }
+            string script = "INSERT INTO Cars (Brand, Category, PricePerDay) VALUES('"
+                + item.Brand + "', '" + item.Category + "', "
+                + item.PricePerDay.ToString(CultureInfo.InvariantCulture) + ")";
+            UseScript(script);
         }
 
         /// <summary>
-        /// Удаляет сущность по Id
+        /// Удаляет автомобиль из таблицы Cars по Id
         /// </summary>
-        /// <param name="id">Id удаляемой сущности</param>
+        /// <param name="id">Id удаляемого автомобиля</param>
         public void Delete(int id)
         {
-            using (IDbConnection db = new SqlConnection(_connectionString))
-            {
-                db.Execute($"DELETE FROM {_table} WHERE Id = @id", new { id });
-            }
+            string script = "DELETE FROM Cars WHERE Id = " + id;
+            UseScript(script);
         }
 
         /// <summary>
-        /// Возвращает все сущности из таблицы
+        /// Возвращает все автомобили из таблицы Cars
         /// </summary>
-        /// <returns>Список сущностей, при отсутствии данных - пустой список</returns>
+        /// <returns>Список автомобилей, при отсутствии данных - пустой список</returns>
         public List<T> ReadAll()
         {
-            using (IDbConnection db = new SqlConnection(_connectionString))
+            using (IDbConnection db = new SqlConnection(connectionString))
             {
-                return db.Query<T>($"SELECT * FROM {_table}").ToList();
+                return db.Query<T>("SELECT * FROM Cars ").ToList();
             }
         }
 
         /// <summary>
-        /// Ищет сущность по Id
+        /// Ищет автомобиль по Id
         /// </summary>
-        /// <param name="id">Id искомой сущности</param>
-        /// <returns>Найденная сущность или null</returns>
+        /// <param name="id">Id искомого автомобиля</param>
+        /// <returns>Найденный автомобиль или null</returns>
         public T ReadById(int id)
         {
-            using (IDbConnection db = new SqlConnection(_connectionString))
+            using (IDbConnection db = new SqlConnection(connectionString))
             {
-                return db.QueryFirstOrDefault<T>(
-                    $"SELECT * FROM {_table} WHERE Id = @id", new { id });
+                return db.Query<T>("SELECT * FROM Cars WHERE Id = " + id).FirstOrDefault();
             }
         }
 
         /// <summary>
-        /// Обновляет все поля сущности в строке с тем же Id
+        /// Обновляет марку, класс и цену автомобиля с тем же Id
         /// </summary>
-        /// <param name="item">Сущность с новыми значениями</param>
+        /// <param name="item">Автомобиль с новыми значениями</param>
         public void Update(T item)
         {
-            string set = string.Join(", ", _columns.Select(c => $"{c} = @{c}"));
-            string sql = $"UPDATE {_table} SET {set} WHERE Id = @Id";
+            string script = "UPDATE Cars SET Brand = '" + item.Brand
+                + "', Category = '" + item.Category
+                + "', PricePerDay = " + item.PricePerDay.ToString(CultureInfo.InvariantCulture)
+                + " WHERE Id = " + item.Id;
+            UseScript(script);
+        }
 
-            using (IDbConnection db = new SqlConnection(_connectionString))
+        /// <summary>
+        /// Выполняет SQL-команду, не возвращающую данные (INSERT, UPDATE, DELETE)
+        /// </summary>
+        /// <param name="script">Текст SQL-команды</param>
+        private void UseScript(string script)
+        {
+            if (!string.IsNullOrEmpty(script))
             {
-                db.Execute(sql, item);
+                using (IDbConnection db = new SqlConnection(connectionString))
+                {
+                    db.Execute(script);
+                }
             }
         }
     }
