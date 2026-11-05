@@ -2,8 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Model;
 
-namespace Model
+namespace BusinessLogic
 {
     /// <summary>
     /// Бизнес-логика системы проката: CRUD-операции и функции обработки данных.
@@ -83,21 +84,6 @@ namespace Model
         }
 
         /// <summary>
-        /// Заполняет хранилище тестовыми автомобилями, если оно пустое.
-        /// </summary>
-        public void SeedSampleData()
-        {
-            if (_repository.ReadAll().Count > 0)
-                return;
-
-            AddCar(new Car { Brand = "Toyota Camry", Category = "Бизнес", PricePerDay = 3500 });
-            AddCar(new Car { Brand = "Hyundai Solaris", Category = "Эконом", PricePerDay = 1500 });
-            AddCar(new Car { Brand = "Kia Ceed", Category = "Средний", PricePerDay = 2200 });
-            AddCar(new Car { Brand = "Toyota Land Cruiser", Category = "Внедорожник", PricePerDay = 6000 });
-            AddCar(new Car { Brand = "Skoda Octavia", Category = "Средний", PricePerDay = 2000 });
-        }
-
-        /// <summary>
         /// БИЗНЕС-ФУНКЦИЯ 1. Считает среднюю цену аренды в сутки по всем автомобилям.
         /// </summary>
         /// <returns>Средняя цена; 0, если список пуст.</returns>
@@ -111,16 +97,16 @@ namespace Model
         }
 
         /// <summary>
-        /// БИЗНЕС-ФУНКЦИЯ 2. Группирует автомобили по классу.
+        /// БИЗНЕС-ФУНКЦИЯ 2. Группирует автомобили по правилу, переданному в параметре.
         /// </summary>
+        /// <param name="rule">Правило группировки: по нему определяется группа каждого автомобиля.</param>
         /// <returns>
-        /// Словарь, где ключ — класс автомобиля,
-        /// а значение — список автомобилей этого класса.
+        /// Словарь, где ключ — название группы, а значение — список автомобилей этой группы.
         /// </returns>
-        public Dictionary<string, List<Car>> GroupByCategory()
+        public Dictionary<string, List<Car>> GroupCars(IGroupingRule rule)
         {
             return _repository.ReadAll()
-                              .GroupBy(c => c.Category)
+                              .GroupBy(c => rule.GetGroupKey(c))
                               .ToDictionary(g => g.Key, g => g.ToList());
         }
     }

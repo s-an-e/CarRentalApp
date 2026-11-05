@@ -1,14 +1,18 @@
-﻿using System;
+﻿using BusinessLogic;
+using Model;
+using Ninject;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Model;
-using DataAccessLayer;
 
 namespace ConsoleApp
 {
     class Program
     {
-        static Logic logic = new Logic(new EntityRepository<Car>());
+        static IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
+        static Logic logic = ninjectKernel.Get<Logic>();
+
+        static IGroupingRule groupingRule = ninjectKernel.Get<IGroupingRule>();
 
         static readonly string[] Categories = { "Эконом", "Средний", "Бизнес", "Внедорожник" };
 
@@ -19,7 +23,6 @@ namespace ConsoleApp
         static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
-            logic.SeedSampleData();
             bool exit = false;
 
             while (!exit)
@@ -170,7 +173,7 @@ namespace ConsoleApp
         /// </summary>
         static void ShowGroupedByCategory()
         {
-            var grouped = logic.GroupByCategory();
+            var grouped = logic.GroupCars(groupingRule);
 
             if (grouped.Count == 0)
             {

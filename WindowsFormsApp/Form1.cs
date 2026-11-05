@@ -1,4 +1,7 @@
-﻿using System;
+﻿using BusinessLogic;
+using Model;
+using Ninject;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,25 +10,27 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Model;
-using DataAccessLayer;
 
 namespace WindowsFormsApp
 {
     public partial class Form1 : Form
     {
-        private Logic logic = new Logic(new EntityRepository<Car>());
+        private IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
+        private Logic logic;
+        private IGroupingRule groupingRule;
         private BindingSource carsBindingSource = new BindingSource();
 
         private Button[] _rotateButtons;
 
         /// <summary>
-        /// Создаёт главное окно, настраивает таблицу и показывает тестовые данные
+        /// Создаёт главное окно и настраивает таблицу
         /// </summary>
         public Form1()
         {
             InitializeComponent();
             dgvCars.DataSource = carsBindingSource;
+            logic = ninjectKernel.Get<Logic>();
+            groupingRule = ninjectKernel.Get<IGroupingRule>();
 
             dgvCars.AllowUserToAddRows = false;
             dgvCars.AllowUserToDeleteRows = false;
@@ -33,7 +38,6 @@ namespace WindowsFormsApp
             dgvCars.MultiSelect = false;
             dgvCars.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
-            logic.SeedSampleData();
             _rotateButtons = new[] { btnEdit, btnAdd, btnDelete, btnGroupByCategory };
             RefreshGrid();
         }
@@ -113,7 +117,7 @@ namespace WindowsFormsApp
         /// </summary>
         private void btnGroupByCategory_Click(object sender, EventArgs e)
         {
-            var grouped = logic.GroupByCategory();
+            var grouped = logic.GroupCars(groupingRule);
 
             if (grouped.Count == 0)
             {

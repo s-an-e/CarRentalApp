@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataAcce
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Abstractions", "Abstractions\Abstractions.csproj", "{89007AE9-1ADA-45D1-8A06-989BC4B8FFEC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogic", "BusinessLogic\BusinessLogic.csproj", "{50E33ECC-42B6-4347-A4C7-8283C4FEA97D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{89007AE9-1ADA-45D1-8A06-989BC4B8FFEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{89007AE9-1ADA-45D1-8A06-989BC4B8FFEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{89007AE9-1ADA-45D1-8A06-989BC4B8FFEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{50E33ECC-42B6-4347-A4C7-8283C4FEA97D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{50E33ECC-42B6-4347-A4C7-8283C4FEA97D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{50E33ECC-42B6-4347-A4C7-8283C4FEA97D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{50E33ECC-42B6-4347-A4C7-8283C4FEA97D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
