@@ -10,7 +10,7 @@ namespace BusinessLogic
     /// Бизнес-логика системы проката: CRUD-операции и функции обработки данных.
     /// Данные хранятся во внешнем репозитории <see cref="IRepository{T}"/>.
     /// </summary>
-    public class Logic
+    public class Logic : ILogic
     {   
         private readonly IRepository<Car> _repository;
 
@@ -103,7 +103,7 @@ namespace BusinessLogic
         /// <returns>
         /// Словарь, где ключ — название группы, а значение — список автомобилей этой группы.
         /// </returns>
-        public Dictionary<string, List<Car>> GroupCars(IGroupingRule rule)
+        public Dictionary<string, List<Car>> GroupCars(IGroupingRule<Car> rule)
         {
             return _repository.ReadAll()
                               .GroupBy(c => rule.GetGroupKey(c))

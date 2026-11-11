@@ -45,7 +45,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CategoryGroupingRule.cs" />
-    <Compile Include="IGroupingRule.cs" />
+    <Compile Include="BusinessLogic.cs" />
+    <Compile Include="LogicCRUD.cs" />
     <Compile Include="Logic.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SimpleConfigModule.cs" />

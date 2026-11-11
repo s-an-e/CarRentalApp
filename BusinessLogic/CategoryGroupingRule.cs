@@ -5,7 +5,7 @@ namespace BusinessLogic
     /// <summary>
     /// Группировка автомобилей по классу.
     /// </summary>
-    public class CategoryGroupingRule : IGroupingRule
+    public class CategoryGroupingRule : IGroupingRule<Car>
     {
         /// <summary>
         /// Возвращает класс автомобиля как название группы.

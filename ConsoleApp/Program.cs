@@ -4,13 +4,14 @@ using Ninject;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Abstractions;
 
 namespace ConsoleApp
 {
     class Program
     {
         static IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
-        static Logic logic = ninjectKernel.Get<Logic>();
+        static ILogic<Car> logic = ninjectKernel.Get<Logic>();
 
         static IGroupingRule groupingRule = ninjectKernel.Get<IGroupingRule>();
 
