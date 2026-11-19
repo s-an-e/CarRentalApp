@@ -11,7 +11,7 @@ namespace ConsoleApp
     class Program
     {
         static IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
-        static ILogic<Car> logic = ninjectKernel.Get<Logic>();
+        static ILogic<Car> logic = ninjectKernel.Get<ILogic<Car>>();
 
         static IGroupingRule<Car> groupingRule = ninjectKernel.Get<IGroupingRule<Car>>();
 

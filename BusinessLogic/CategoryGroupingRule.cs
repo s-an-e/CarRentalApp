@@ -1,4 +1,5 @@
-﻿using Model;
+﻿using Abstractions;
+using Model;
 
 namespace BusinessLogic
 {

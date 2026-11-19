@@ -1,4 +1,5 @@
-﻿using BusinessLogic;
+﻿using Abstractions;
+using BusinessLogic;
 using Model;
 using Ninject;
 using System;
@@ -16,8 +17,8 @@ namespace WindowsFormsApp
     public partial class Form1 : Form
     {
         private IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
-        private LogicCRUD logic;
-        private IGroupingRule groupingRule;
+        private ILogic<Car> logic;
+        private IGroupingRule<Car> groupingRule;
         private BindingSource carsBindingSource = new BindingSource();
 
         private Button[] _rotateButtons;
@@ -29,8 +30,8 @@ namespace WindowsFormsApp
         {
             InitializeComponent();
             dgvCars.DataSource = carsBindingSource;
-            logic = ninjectKernel.Get<LogicCRUD>();
-            groupingRule = ninjectKernel.Get<IGroupingRule>();
+            logic = ninjectKernel.Get<ILogic<Car>>();
+            groupingRule = ninjectKernel.Get<IGroupingRule<Car>>();
 
             dgvCars.AllowUserToAddRows = false;
             dgvCars.AllowUserToDeleteRows = false;
@@ -47,7 +48,7 @@ namespace WindowsFormsApp
         /// </summary>
         private void RefreshGrid()
         {
-            carsBindingSource.DataSource = logic.GetAllCars();
+            carsBindingSource.DataSource = logic.ReadAll();
             carsBindingSource.ResetBindings(false);
 
             double avg = logic.GetAveragePrice();
@@ -68,7 +69,7 @@ namespace WindowsFormsApp
 
             if (form2.ShowDialog() == DialogResult.OK)
             {
-                logic.AddCar(form2.ResultCar);
+                logic.Add(form2.ResultCar);
                 RefreshGrid();
             }
         }
@@ -90,7 +91,8 @@ namespace WindowsFormsApp
 
             if (form2.ShowDialog() == DialogResult.OK)
             {
-                logic.UpdateCar(selectedCar.Id, form2.ResultCar);
+                form2.ResultCar.Id = selectedCar.Id;
+                logic.Update(form2.ResultCar);
                 RefreshGrid();
             }
         }
@@ -108,7 +110,7 @@ namespace WindowsFormsApp
                 return;
             }
 
-            logic.RemoveCar(selectedCar.Id);
+            logic.Delete(selectedCar.Id);
             RefreshGrid();
         }
 

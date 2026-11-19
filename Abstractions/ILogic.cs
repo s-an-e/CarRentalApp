@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Abstractions
+﻿namespace Abstractions
 {
-    public interface ILogic<T> : IRepository<T>, ILogicAnalitic, ILogicGroup<T> where T : IDomainObject
+    /// <summary>
+    /// Вся бизнес-логика приложения: CRUD-операции, аналитика и группировка.
+    /// </summary>
+    /// <typeparam name="T">Тип сущности предметной области.</typeparam>
+    public interface ILogic<T> : ILogicCRUD<T>, ILogicAnalitic, ILogicGroup<T> where T : IDomainObject
     {
 
     }

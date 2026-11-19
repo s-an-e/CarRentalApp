@@ -1,17 +1,16 @@
 ﻿using Abstractions;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Model;
 
 namespace BusinessLogic
 {
     /// <summary>
-    /// Бизнес-логика системы проката: CRUD-операции и функции обработки данных.
+    /// Бизнес-логика работы с данными: CRUD-операции с проверками.
     /// Данные хранятся во внешнем репозитории <see cref="IRepository{T}"/>.
     /// </summary>
-    public class LogicCRUD : IRepository<Car>
-    {   
+    public class LogicCRUD : ILogicCRUD<Car>
+    {
         private readonly IRepository<Car> _repository;
 
         /// <summary>

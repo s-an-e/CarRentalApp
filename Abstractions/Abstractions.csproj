@@ -43,6 +43,7 @@
   <ItemGroup>
     <Compile Include="IDomainObject.cs" />
     <Compile Include="IGroupingRule.cs" />
+    <Compile Include="ILogicCRUD.cs" />
     <Compile Include="ILogicGroup.cs" />
     <Compile Include="ILogicAnalitic.cs" />
     <Compile Include="ILogic.cs" />
