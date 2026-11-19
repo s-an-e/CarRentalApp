@@ -13,7 +13,7 @@ namespace ConsoleApp
         static IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
         static ILogic<Car> logic = ninjectKernel.Get<Logic>();
 
-        static IGroupingRule groupingRule = ninjectKernel.Get<IGroupingRule>();
+        static IGroupingRule<Car> groupingRule = ninjectKernel.Get<IGroupingRule<Car>>();
 
         static readonly string[] Categories = { "Эконом", "Средний", "Бизнес", "Внедорожник" };
 
@@ -90,7 +90,7 @@ namespace ConsoleApp
                 PricePerDay = price
             };
 
-            logic.AddCar(car);
+            logic.Add(car);
             Console.WriteLine($"Добавлено. Id = {car.Id}\n");
         }
 
@@ -99,7 +99,7 @@ namespace ConsoleApp
         /// </summary>
         static void ShowAllCars()
         {
-            List<Car> cars = logic.GetAllCars();
+            List<Car> cars = logic.ReadAll();
 
             if (cars.Count == 0)
             {
@@ -121,7 +121,7 @@ namespace ConsoleApp
         {
             int id = ReadInt("Id автомобиля для изменения: ");
 
-            if (logic.GetCarById(id) == null)
+            if (logic.ReadById(id) == null)
             {
                 Console.WriteLine($"Автомобиль с Id={id} не найден\n");
                 return;
@@ -133,7 +133,7 @@ namespace ConsoleApp
 
             try
             {
-                logic.UpdateCar(id, new Car { Brand = brand, Category = category, PricePerDay = price });
+                logic.Update(new Car { Id = id, Brand = brand, Category = category, PricePerDay = price });
                 Console.WriteLine("Изменено.\n");
             }
             catch (ArgumentException ex)
@@ -151,7 +151,7 @@ namespace ConsoleApp
 
             try
             {
-                logic.RemoveCar(id);
+                logic.Delete(id);
                 Console.WriteLine("Удалено.\n");
             }
             catch (ArgumentException ex)

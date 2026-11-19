@@ -17,8 +17,10 @@ namespace BusinessLogic
         public override void Load()
         {
             Bind<IRepository<Car>>().To<EntityRepository<Car>>().InSingletonScope();
-            Bind<ILogic>().To<Logic>().InSingletonScope();
-            Bind<IGroupingRule>().To<CategoryGroupingRule>().InSingletonScope();
+            Bind<IGroupingRule<Car>>().To<CategoryGroupingRule>().InSingletonScope();
+            Bind<ILogicGroup<Car>>().To<LogicGroup>().InSingletonScope();
+            Bind<ILogicAnalitic>().To<LogicAnalitic>().InSingletonScope();
+            Bind<ILogic<Car>>().To<Logic>().InSingletonScope();
         }
     }
 

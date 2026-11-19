@@ -43,8 +43,9 @@
   <ItemGroup>
     <Compile Include="IDomainObject.cs" />
     <Compile Include="IGroupingRule.cs" />
+    <Compile Include="ILogicGroup.cs" />
+    <Compile Include="ILogicAnalitic.cs" />
     <Compile Include="ILogic.cs" />
-    <Compile Include="CRUDLogic.cs" />
     <Compile Include="IRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

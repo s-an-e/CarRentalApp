@@ -16,7 +16,7 @@ namespace WindowsFormsApp
     public partial class Form1 : Form
     {
         private IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
-        private Logic logic;
+        private LogicCRUD logic;
         private IGroupingRule groupingRule;
         private BindingSource carsBindingSource = new BindingSource();
 
@@ -29,7 +29,7 @@ namespace WindowsFormsApp
         {
             InitializeComponent();
             dgvCars.DataSource = carsBindingSource;
-            logic = ninjectKernel.Get<Logic>();
+            logic = ninjectKernel.Get<LogicCRUD>();
             groupingRule = ninjectKernel.Get<IGroupingRule>();
 
             dgvCars.AllowUserToAddRows = false;

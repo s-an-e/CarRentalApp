@@ -10,5 +10,5 @@ public interface IGroupingRule<T> where T : IDomainObject
     /// </summary>
     /// <param name="model">Автомобиль, для которого определяется группа.</param>
     /// <returns>Название группы.</returns>
-    string GetGroupKey(IDomainObject model);
+    string GetGroupKey(T model);
 }
