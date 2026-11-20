@@ -41,7 +41,7 @@ namespace BusinessLogic
         /// <summary>Возвращает среднюю цену аренды в сутки.</summary>
         public double GetAveragePrice() => _analytics.GetAveragePrice();
 
-        /// <summary>Группирует автомобили по переданному правилу.</summary>
-        public Dictionary<string, List<Car>> GroupCars(IGroupingRule<Car> rule) => _grouping.GroupCars(rule);
+        /// <summary>Группирует автомобили по правилу группировки.</summary>
+        public Dictionary<string, List<Car>> GroupCars() => _grouping.GroupCars();
     }
 }

@@ -18,7 +18,6 @@ namespace WindowsFormsApp
     {
         private IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
         private ILogic<Car> logic;
-        private IGroupingRule<Car> groupingRule;
         private BindingSource carsBindingSource = new BindingSource();
 
         private Button[] _rotateButtons;
@@ -31,7 +30,6 @@ namespace WindowsFormsApp
             InitializeComponent();
             dgvCars.DataSource = carsBindingSource;
             logic = ninjectKernel.Get<ILogic<Car>>();
-            groupingRule = ninjectKernel.Get<IGroupingRule<Car>>();
 
             dgvCars.AllowUserToAddRows = false;
             dgvCars.AllowUserToDeleteRows = false;
@@ -119,7 +117,7 @@ namespace WindowsFormsApp
         /// </summary>
         private void btnGroupByCategory_Click(object sender, EventArgs e)
         {
-            var grouped = logic.GroupCars(groupingRule);
+            var grouped = logic.GroupCars();
 
             if (grouped.Count == 0)
             {

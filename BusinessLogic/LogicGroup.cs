@@ -11,26 +11,29 @@ namespace BusinessLogic
     public class LogicGroup : ILogicGroup<Car>
     {
         private readonly IRepository<Car> _repository;
+        private readonly IGroupingRule<Car> _rule;
 
         /// <summary>
-        /// Создаёт объект бизнес-логики, работающий с указанным репозиторием.
+        /// Создаёт объект бизнес-логики, работающий с указанным репозиторием и правилом группировки.
         /// </summary>
         /// <param name="repository">Реализация репозитория для сущности <see cref="Car"/>.</param>
-        public LogicGroup(IRepository<Car> repository)
+        /// <param name="rule">Правило группировки: по нему определяется группа каждого автомобиля.</param>
+        public LogicGroup(IRepository<Car> repository, IGroupingRule<Car> rule)
         {
             _repository = repository;
+            _rule = rule;
         }
+
         /// <summary>
-        /// БИЗНЕС-ФУНКЦИЯ 2. Группирует автомобили по правилу, переданному в параметре.
+        /// БИЗНЕС-ФУНКЦИЯ 2. Группирует автомобили по правилу группировки, заданному в конструкторе.
         /// </summary>
-        /// <param name="rule">Правило группировки: по нему определяется группа каждого автомобиля.</param>
         /// <returns>
         /// Словарь, где ключ — название группы, а значение — список автомобилей этой группы.
         /// </returns>
-        public Dictionary<string, List<Car>> GroupCars(IGroupingRule<Car> rule)
+        public Dictionary<string, List<Car>> GroupCars()
         {
             return _repository.ReadAll()
-                              .GroupBy(c => rule.GetGroupKey(c))
+                              .GroupBy(c => _rule.GetGroupKey(c))
                               .ToDictionary(g => g.Key, g => g.ToList());
         }
     }

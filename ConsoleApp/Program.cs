@@ -13,8 +13,6 @@ namespace ConsoleApp
         static IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
         static ILogic<Car> logic = ninjectKernel.Get<ILogic<Car>>();
 
-        static IGroupingRule<Car> groupingRule = ninjectKernel.Get<IGroupingRule<Car>>();
-
         static readonly string[] Categories = { "Эконом", "Средний", "Бизнес", "Внедорожник" };
 
         /// <summary>
@@ -174,7 +172,7 @@ namespace ConsoleApp
         /// </summary>
         static void ShowGroupedByCategory()
         {
-            var grouped = logic.GroupCars(groupingRule);
+            var grouped = logic.GroupCars();
 
             if (grouped.Count == 0)
             {
