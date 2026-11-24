@@ -80,6 +80,14 @@
       <Project>{39339392-5a63-4831-b179-ff9ec846810b}</Project>
       <Name>Model</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Presenter\Presenter.csproj">
+      <Project>{d80479c9-0cc2-4878-b7cb-bb293ca657dd}</Project>
+      <Name>Presenter</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Shared\Shared.csproj">
+      <Project>{848fe85f-0fa0-4c9b-a076-e4a8794646ee}</Project>
+      <Name>Shared</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

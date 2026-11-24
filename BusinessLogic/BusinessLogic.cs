@@ -1,47 +1,108 @@
-﻿using Abstractions;
+﻿
+using Abstractions;
 using Model;
+using System;
 using System.Collections.Generic;
 
 namespace BusinessLogic
 {
     /// <summary>
-    /// Единая точка доступа к бизнес-логике: сама ничего не вычисляет,
-    /// а передаёт вызовы отдельным классам (CRUD, аналитика, группировка).
+    /// Единая точка доступа к бизнес-логике:
+    /// передаёт вызовы отдельным классам CRUD, аналитики и группировки.
+    /// Также реализует интерфейс IModel для взаимодействия с Presenter.
     /// </summary>
-    public class Logic : ILogic<Car>
+    public class Logic : ILogic<Car>, IModel
     {
         private readonly ILogicCRUD<Car> _crud;
         private readonly ILogicAnalitic _analytics;
         private readonly ILogicGroup<Car> _grouping;
 
         /// <summary>
+        /// Событие, возникающее после изменения данных автомобилей.
+        /// </summary>
+        public event EventHandler DataChanged;
+
+        /// <summary>
         /// Создаёт объект, получая все три части логики от DI-контейнера.
         /// </summary>
         /// <param name="crud">Логика добавления, чтения, изменения и удаления.</param>
-        /// <param name="analytics">Логика расчёта аналитики (средняя цена).</param>
+        /// <param name="analytics">Логика расчёта средней цены.</param>
         /// <param name="grouping">Логика группировки автомобилей.</param>
-        public Logic(ILogicCRUD<Car> crud, ILogicAnalitic analytics, ILogicGroup<Car> grouping)
-            => (_crud, _analytics, _grouping) = (crud, analytics, grouping);
+        public Logic(
+            ILogicCRUD<Car> crud,
+            ILogicAnalitic analytics,
+            ILogicGroup<Car> grouping)
+        {
+            _crud = crud;
+            _analytics = analytics;
+            _grouping = grouping;
+        }
 
-        /// <summary>Добавляет автомобиль.</summary>
-        public void Add(Car car) => _crud.Add(car);
+        /// <summary>
+        /// Сообщает подписчикам об изменении данных.
+        /// </summary>
+        private void OnDataChanged()
+        {
+            DataChanged?.Invoke(this, EventArgs.Empty);
+        }
 
-        /// <summary>Возвращает список всех автомобилей.</summary>
-        public List<Car> ReadAll() => _crud.ReadAll();
+        /// <summary>
+        /// Добавляет автомобиль.
+        /// </summary>
+        public void Add(Car car)
+        {
+            _crud.Add(car);
+            OnDataChanged();
+        }
 
-        /// <summary>Ищет автомобиль по Id; <c>null</c>, если не найден.</summary>
-        public Car ReadById(int id) => _crud.ReadById(id);
+        /// <summary>
+        /// Возвращает список всех автомобилей.
+        /// </summary>
+        public List<Car> ReadAll()
+        {
+            return _crud.ReadAll();
+        }
 
-        /// <summary>Изменяет существующий автомобиль.</summary>
-        public void Update(Car updatedCar) => _crud.Update(updatedCar);
+        /// <summary>
+        /// Ищет автомобиль по Id.
+        /// </summary>
+        public Car ReadById(int id)
+        {
+            return _crud.ReadById(id);
+        }
 
-        /// <summary>Удаляет автомобиль по Id.</summary>
-        public void Delete(int id) => _crud.Delete(id);
+        /// <summary>
+        /// Изменяет существующий автомобиль.
+        /// </summary>
+        public void Update(Car updatedCar)
+        {
+            _crud.Update(updatedCar);
+            OnDataChanged();
+        }
 
-        /// <summary>Возвращает среднюю цену аренды в сутки.</summary>
-        public double GetAveragePrice() => _analytics.GetAveragePrice();
+        /// <summary>
+        /// Удаляет автомобиль по Id.
+        /// </summary>
+        public void Delete(int id)
+        {
+            _crud.Delete(id);
+            OnDataChanged();
+        }
 
-        /// <summary>Группирует автомобили по правилу группировки.</summary>
-        public Dictionary<string, List<Car>> GroupCars() => _grouping.GroupCars();
+        /// <summary>
+        /// Возвращает среднюю цену аренды в сутки.
+        /// </summary>
+        public double GetAveragePrice()
+        {
+            return _analytics.GetAveragePrice();
+        }
+
+        /// <summary>
+        /// Группирует автомобили по правилу группировки.
+        /// </summary>
+        public Dictionary<string, List<Car>> GroupCars()
+        {
+            return _grouping.GroupCars();
+        }
     }
 }

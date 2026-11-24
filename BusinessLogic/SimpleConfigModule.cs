@@ -22,6 +22,7 @@ namespace BusinessLogic
             Bind<ILogicGroup<Car>>().To<LogicGroup>().InSingletonScope();
             Bind<ILogicAnalitic>().To<LogicAnalitic>().InSingletonScope();
             Bind<ILogic<Car>>().To<Logic>().InSingletonScope();
+            Bind<IModel>().To<Logic>().InSingletonScope();
         }
     }
 }
