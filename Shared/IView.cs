@@ -53,6 +53,10 @@ namespace Shared
         /// </summary>
         event GroupDataDelegate GroupDataEvent;
 
+        /// <summary>
+        /// Запускает отображение
+        /// </summary>
+        void Run();
 
         /// <summary>
         /// Обновляет отображение списка автомобилей.

@@ -105,26 +105,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Abstractions\Abstractions.csproj">
-      <Project>{89007ae9-1ada-45d1-8a06-989bc4b8ffec}</Project>
-      <Name>Abstractions</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj">
-      <Project>{50e33ecc-42b6-4347-a4c7-8283c4fea97d}</Project>
-      <Name>BusinessLogic</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj">
-      <Project>{237e2a80-b705-4046-ac63-c019c56d4d5c}</Project>
-      <Name>DataAccessLayer</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Model\Model.csproj">
-      <Project>{39339392-5a63-4831-b179-ff9ec846810b}</Project>
-      <Name>Model</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Presenter\Presenter.csproj">
-      <Project>{d80479c9-0cc2-4878-b7cb-bb293ca657dd}</Project>
-      <Name>Presenter</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Shared\Shared.csproj">
       <Project>{848fe85f-0fa0-4c9b-a076-e4a8794646ee}</Project>
       <Name>Shared</Name>
