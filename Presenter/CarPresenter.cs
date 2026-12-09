@@ -1,8 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using BusinessLogic;
+﻿using BusinessLogic;
 using Model;
 using Shared;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Presenter
 {
@@ -34,7 +35,7 @@ namespace Presenter
             _model.DataChanged += Model_DataChanged;
 
             // Первоначальная загрузка данных.
-            RefreshView();
+            _model.OnDataChanged();
         }
 
         /// <summary>
@@ -104,28 +105,7 @@ namespace Presenter
         {
             try
             {
-                Dictionary<string, List<Car>> modelGroups =
-                    _model.GroupCars();
-
-                Dictionary<string, List<CarDTO>> viewGroups =
-                    new Dictionary<string, List<CarDTO>>();
-
-                foreach (var group in modelGroups)
-                {
-                    List<CarDTO> cars = new List<CarDTO>();
-
-                    foreach (Car car in group.Value)
-                    {
-                        cars.Add(new CarDTO(
-                            car.Id,
-                            car.Brand,
-                            car.Category,
-                            car.PricePerDay));
-                    }
-
-                    viewGroups.Add(group.Key, cars);
-                }
-
+                Dictionary<string, List<CarDTO>> viewGroups = _model.GroupCars().ToDictionary(g => g.Key, g => g.Value.ToDtoList());
                 _view.ShowGroupedCars(viewGroups);
             }
             catch (Exception ex)
@@ -136,37 +116,14 @@ namespace Presenter
 
         /// <summary>
         /// Реагирует на уведомление модели об изменении данных.
-        /// </summary>
-        private void Model_DataChanged(object sender, EventArgs e)
-        {
-            RefreshView();
-        }
-
-        /// <summary>
         /// Обновляет список автомобилей и среднюю стоимость.
         /// </summary>
-        private void RefreshView()
+        private void Model_DataChanged(object sender, CarsChangedEventArgs e)
         {
             try
             {
-                List<Car> cars = _model.ReadAll();
-
-                List<CarDTO> viewCars = new List<CarDTO>();
-
-                foreach (Car car in cars)
-                {
-                    viewCars.Add(new CarDTO(
-                        car.Id,
-                        car.Brand,
-                        car.Category,
-                        car.PricePerDay));
-                }
-
-                _view.RedrawForm(viewCars);
-
-                double averagePrice = _model.GetAveragePrice();
-
-                _view.ShowAveragePrice(averagePrice);
+                _view.RedrawForm(e.Cars.ToDtoList());
+                _view.ShowAveragePrice(e.AveragePrice);
             }
             catch (Exception ex)
             {

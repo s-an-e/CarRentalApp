@@ -14,7 +14,12 @@ namespace BusinessLogic
         /// <summary>
         /// Событие, возникающее после изменения данных автомобилей.
         /// </summary>
-        event EventHandler DataChanged;
+        event EventHandler<CarsChangedEventArgs> DataChanged;
+
+        /// <summary>
+        /// Сообщает подписчикам об изменении данных.
+        /// </summary>
+        void OnDataChanged();
 
         /// <summary>
         /// Добавляет новый автомобиль.

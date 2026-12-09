@@ -47,6 +47,14 @@ namespace WindowsFormsApp
         }
 
         /// <summary>
+        /// Запуск приложения
+        /// </summary>
+        public void Run()
+        {
+            Application.Run(this);
+        }
+
+        /// <summary>
         /// Отображает переданный список автомобилей.
         /// </summary>
         public void RedrawForm(IEnumerable<CarDTO> data)

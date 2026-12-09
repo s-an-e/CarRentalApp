@@ -6,6 +6,17 @@ using System.Collections.Generic;
 
 namespace BusinessLogic
 {
+    public class CarsChangedEventArgs : EventArgs
+    {
+        public IReadOnlyList<Car> Cars { get; }
+        public double AveragePrice { get; }
+
+        public CarsChangedEventArgs(IReadOnlyList<Car> cars, double averagePrice)
+        {
+            Cars = cars;
+            AveragePrice = averagePrice;
+        }
+    }
     /// <summary>
     /// Единая точка доступа к бизнес-логике:
     /// передаёт вызовы отдельным классам CRUD, аналитики и группировки.
@@ -20,7 +31,7 @@ namespace BusinessLogic
         /// <summary>
         /// Событие, возникающее после изменения данных автомобилей.
         /// </summary>
-        public event EventHandler DataChanged;
+        public event EventHandler<CarsChangedEventArgs> DataChanged;
 
         /// <summary>
         /// Создаёт объект, получая все три части логики от DI-контейнера.
@@ -41,9 +52,11 @@ namespace BusinessLogic
         /// <summary>
         /// Сообщает подписчикам об изменении данных.
         /// </summary>
-        private void OnDataChanged()
+        public void OnDataChanged()
         {
-            DataChanged?.Invoke(this, EventArgs.Empty);
+            DataChanged?.Invoke(this, new CarsChangedEventArgs(
+                _crud.ReadAll(),
+                _analytics.GetAveragePrice()));
         }
 
         /// <summary>
