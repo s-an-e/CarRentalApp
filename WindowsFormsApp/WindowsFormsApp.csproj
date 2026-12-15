@@ -105,6 +105,14 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj">
+      <Project>{50e33ecc-42b6-4347-a4c7-8283c4fea97d}</Project>
+      <Name>BusinessLogic</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Presenter\Presenter.csproj">
+      <Project>{d80479c9-0cc2-4878-b7cb-bb293ca657dd}</Project>
+      <Name>Presenter</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Shared\Shared.csproj">
       <Project>{848fe85f-0fa0-4c9b-a076-e4a8794646ee}</Project>
       <Name>Shared</Name>
