@@ -8,14 +8,13 @@ namespace View
 {
     /// <summary>
     /// Управляет окнами приложения: получает готовые ViewModel
-    /// от ViewModelManager и создаёт для них соответствующие View.
-    /// Соответствие ViewModel и View хранится в словаре фабрик.
+    /// от ViewModelManager и выбирает для них соответствующие View.
+    /// Соответствие ViewModel и View хранится в словаре.
     /// </summary>
     public class ViewManager
     {
         private readonly ViewModelManager _viewModelManager;
-        private readonly Dictionary<Type, Func<ViewModelBase, ViewBase>>
-            _viewFactories;
+        private readonly Dictionary<ViewModelBase, ViewBase> _views;
         private MainView _mainView;
 
         /// <summary>
@@ -25,24 +24,7 @@ namespace View
         /// <param name="model">Модель (фасад бизнес-логики).</param>
         public ViewManager(IModel model)
         {
-            _viewFactories =
-                new Dictionary<Type, Func<ViewModelBase, ViewBase>>
-                {
-                    {
-                        typeof(MainViewModel),
-                        viewModel => new MainView
-                        {
-                            DataContext = viewModel
-                        }
-                    },
-                    {
-                        typeof(CarEditViewModel),
-                        viewModel => new CarEditView
-                        {
-                            DataContext = viewModel
-                        }
-                    }
-                };
+            _views = new Dictionary<ViewModelBase, ViewBase>();
 
             _viewModelManager = new ViewModelManager(model);
             _viewModelManager.MainViewModelReady +=
@@ -62,7 +44,7 @@ namespace View
         private void ViewModelManager_MainViewModelReady(
             MainViewModel viewModel)
         {
-            _mainView = (MainView)CreateView(viewModel);
+            _mainView = (MainView)GetView(viewModel);
 
             Application.Current.MainWindow = _mainView;
             _mainView.Show();
@@ -71,7 +53,7 @@ namespace View
         private void ViewModelManager_CarEditViewModelReady(
             CarEditViewModel viewModel)
         {
-            CarEditView view = (CarEditView)CreateView(viewModel);
+            CarEditView view = (CarEditView)GetView(viewModel);
             view.Owner = _mainView;
 
             Action<bool> closeHandler = saved =>
@@ -82,24 +64,35 @@ namespace View
             viewModel.CloseRequested += closeHandler;
             view.ShowDialog();
             viewModel.CloseRequested -= closeHandler;
+            _views.Remove(viewModel);
         }
 
-        private ViewBase CreateView<TViewModel>(TViewModel viewModel)
-            where TViewModel : ViewModelBase
+        private ViewBase GetView(ViewModelBase viewModel)
         {
-            Type viewModelType = typeof(TViewModel);
-            Func<ViewModelBase, ViewBase> factory;
+            ViewBase view;
 
-            if (!_viewFactories.TryGetValue(
-                viewModelType,
-                out factory))
+            if (_views.TryGetValue(viewModel, out view))
             {
-                throw new InvalidOperationException(
-                    "Для ViewModel " + viewModelType.Name +
-                    " не зарегистрировано представление.");
+                return view;
             }
 
-            return factory(viewModel);
+            if (viewModel is MainViewModel)
+            {
+                view = new MainView();
+            }
+            else if (viewModel is CarEditViewModel)
+            {
+                view = new CarEditView();
+            }
+            else
+            {
+                throw new InvalidOperationException(
+                    "Для данной ViewModel не зарегистрировано представление.");
+            }
+
+            view.DataContext = viewModel;
+            _views.Add(viewModel, view);
+            return view;
         }
     }
 }
