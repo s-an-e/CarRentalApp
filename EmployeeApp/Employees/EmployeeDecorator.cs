@@ -15,14 +15,11 @@ namespace EmployeeApp.Employees
         /// и переносит его основные данные.
         /// </summary>
         /// <param name="employee">Сотрудник, которого оборачивает декоратор.</param>
-        protected EmployeeDecorator(Employee employee)
+        public EmployeeDecorator(Employee employee, IBankService bankService, string name) : base(bankService, name)
         {
-            Employee = employee ??
-                throw new ArgumentNullException(nameof(employee));
-
+            Employee = employee;
             Name = employee.Name;
             BaseSalary = employee.BaseSalary;
-            BankService = employee.BankService;
         }
 
         /// <summary>

@@ -15,6 +15,12 @@ namespace EmployeeApp.Employees
 
         public IBankService BankService { get; set; }
 
+        public Employee(IBankService bankService, string name)
+        {
+            Name = name;
+            BankService = bankService;
+        }
+        
         /// <summary>
         /// Возвращает название должности сотрудника.
         /// В декораторах дополняется сведениями о характеристиках.
