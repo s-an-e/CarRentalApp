@@ -9,18 +9,12 @@ namespace EmployeeApp.Employees
     /// </summary>
     public abstract class Employee
     {
-        public string Name { get; set; }
+        public virtual string Name { get; set; }
 
-        public double BaseSalary { get; set; }
+        public virtual double BaseSalary { get; set; }
 
-        public IBankService BankService { get; set; }
+        public virtual IBankService BankService { get; set; }
 
-        public Employee(IBankService bankService, string name)
-        {
-            Name = name;
-            BankService = bankService;
-        }
-        
         /// <summary>
         /// Возвращает название должности сотрудника.
         /// В декораторах дополняется сведениями о характеристиках.
@@ -33,7 +27,7 @@ namespace EmployeeApp.Employees
         /// через выбранный банковский сервис.
         /// </summary>
         /// <returns>Зарплата за вычетом комиссии банка.</returns>
-        public double CalculateSalary()
+        public virtual double CalculateSalary()
         {
             if (BankService == null)
             {

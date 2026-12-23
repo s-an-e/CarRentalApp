@@ -22,12 +22,10 @@ namespace EmployeeApp.Employees
         /// <param name="year">Год защиты.</param>
         public AcademicDegree(
             Employee employee,
-            IBankService bankService,
             string dissertationTitle,
             string scienceArea,
-            string name,
             int year)
-            : base(employee, bankService, name)
+            : base(employee)
         {
             DissertationTitle = dissertationTitle;
             ScienceArea = scienceArea;
