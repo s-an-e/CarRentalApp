@@ -148,7 +148,6 @@ namespace EmployeeApp
                     title,
                     (int)numCertificateYear.Value);
 
-            _selectedEmployee.HasEnglishCertificate = true;
             txtExaminationTitle.Clear();
             UpdateSelectedEmployee();
             ShowStatus("Сертификат добавлен.");
@@ -188,7 +187,6 @@ namespace EmployeeApp
                     scienceArea,
                     (int)numDefenseYear.Value);
 
-            _selectedEmployee.HasAcademicDegree = true;
             txtScienceArea.Clear();
             txtDissertationTitle.Clear();
             UpdateSelectedEmployee();
